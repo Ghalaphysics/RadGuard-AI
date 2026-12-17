@@ -1,0 +1,63 @@
+import streamlit as st
+import numpy as np
+import plotly.express as px
+
+st.set_page_config(
+    page_title="RadGuard AI",
+    page_icon="⚛️",
+    layout="wide"
+)
+
+st.title("RadGuard AI")
+st.subheader("Scientific Computing & Radiation Physics")
+st.caption("Developed by Ghala | Physics Graduate")
+
+st.sidebar.header("Navigation")
+
+page = st.sidebar.radio(
+    "Select Module",
+    ["Overview", "Radioactive Decay"]
+)
+
+if page == "Overview":
+    st.header("Project Overview")
+    st.write("""
+    RadGuard AI is an educational scientific
+    computing project exploring radiation physics,
+    statistical modeling and machine learning.
+    """)
+
+    st.info("Educational simulation only.")
+
+elif page == "Radioactive Decay":
+    st.header("Radioactive Decay Simulator")
+
+    A0 = st.number_input(
+        "Initial Activity (Bq)", 1, 100000, 1000
+    )
+
+    half_life = st.number_input(
+        "Half-Life (Days)", 0.1, 1000.0, 8.0
+    )
+
+    t = st.slider("Elapsed Time (Days)", 0, 100, 16)
+
+    result = A0 * 0.5 ** (t / half_life)
+
+    st.metric("Remaining Activity", f"{result:.2f} Bq")
+
+    time = np.linspace(0, 100, 500)
+    activity = A0 * 0.5 ** (time / half_life)
+
+    fig = px.line(
+        x=time,
+        y=activity,
+        title="Radioactive Decay Curve",
+        labels={"x": "Time (Days)",
+                "y": "Activity (Bq)"}
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+st.divider()
+st.caption("RadGuard AI | Educational Research Project")
