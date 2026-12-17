@@ -16,7 +16,7 @@ st.sidebar.header("Navigation")
 
 page = st.sidebar.radio(
     "Select Module",
-    ["Overview", "Radioactive Decay"]
+    ["Overview", "Radioactive Decay", "Radiation Statistics"]
 )
 
 if page == "Overview":
@@ -58,6 +58,36 @@ elif page == "Radioactive Decay":
     )
 
     st.plotly_chart(fig, use_container_width=True)
+elif page == "Radiation Statistics":
+    st.header("Radiation Statistics Simulator")
 
+    st.write("Statistical analysis of simulated radiation counts.")
+
+    lam = st.slider("Expected Counts", 1, 100, 25)
+
+    n = st.slider("Number of Measurements", 100, 10000, 10000)
+
+    rng = np.random.default_rng(42)
+    counts = rng.poisson(lam, n)
+
+    mean = np.mean(counts)
+    variance = np.var(counts)
+    std = np.std(counts)
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Mean", f"{mean:.2f}")
+    col2.metric("Variance", f"{variance:.2f}")
+    col3.metric("Standard Deviation", f"{std:.2f}")
+
+    fig = px.histogram(
+        x=counts,
+        title="Radiation Count Distribution",
+        labels={"x": "Radiation Counts"}
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    st.info("Educational simulation using synthetic data.")
 st.divider()
 st.caption("RadGuard AI | Educational Research Project")
