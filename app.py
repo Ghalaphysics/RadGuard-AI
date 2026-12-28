@@ -1,7 +1,9 @@
 import streamlit as st
 import numpy as np
 import plotly.express as px
-
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
 st.set_page_config(
     page_title="RadGuard AI",
     page_icon="⚛️",
