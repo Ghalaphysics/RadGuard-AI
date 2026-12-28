@@ -59,7 +59,7 @@ elif page == "Radioactive Decay":
 
     st.plotly_chart(fig, use_container_width=True)
 elif page == "Radiation Statistics":
-     Statistics Simulator
+   st.header("Radiation Statistics Simulator")
 
     st.write("Statistical analysis of simulated radiation counts.")
 
