@@ -117,5 +117,42 @@ elif page == "Radiation Spectroscopy":
 
     st.info("Educational simulation using synthetic data.")
 
+elif page == "Machine Learning":
+    st.header("AI Radiation Classification")
+
+    st.write("Radiation count classification using Random Forest.")
+
+    rng = np.random.default_rng(42)
+
+    low = rng.poisson(20, 1000)
+    medium = rng.poisson(50, 1000)
+    high = rng.poisson(100, 1000)
+
+    X = np.concatenate([low, medium, high]).reshape(-1, 1)
+
+    y = np.repeat(["Low", "Medium", "High"], 1000)
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42, stratify=y
+    )
+
+    model = RandomForestClassifier(
+        n_estimators=100, random_state=42
+    )
+
+    model.fit(X_train, y_train)
+
+    accuracy = accuracy_score(y_test, model.predict(X_test))
+
+    st.metric("Model Accuracy", f"{accuracy * 100:.2f}%")
+
+    count = st.slider("Radiation Counts", 0, 150, 50)
+
+    prediction = model.predict([[count]])[0]
+
+    st.metric("Predicted Class", prediction)
+
+    st.info("Educational AI model trained on synthetic data. Not for radiation safety assessment.")
+
 st.divider()
 st.caption("RadGuard AI | Educational Research Project")
