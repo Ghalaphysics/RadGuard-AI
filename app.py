@@ -88,5 +88,5 @@ elif page == "Radiation Statistics":
     st.plotly_chart(fig, use_container_width=True)
 
     st.info("Educational simulation using synthetic data.")
-  st.divider()
+st.divider()
 st.caption("RadGuard AI | Educational Research Project")
