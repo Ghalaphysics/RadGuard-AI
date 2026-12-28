@@ -88,5 +88,32 @@ elif page == "Radiation Statistics":
     st.plotly_chart(fig, use_container_width=True)
 
     st.info("Educational simulation using synthetic data.")
+elif page == "Radiation Spectroscopy":
+    st.header("Radiation Spectroscopy Simulator")
+
+    st.write("Simulation of gamma-ray energy spectra.")
+
+    peak = st.slider("Peak Energy (keV)", 100, 1500, 662)
+    resolution = st.slider("Peak Width (keV)", 5, 100, 25)
+
+    energy = np.linspace(0, 1600, 1601)
+
+    spectrum = 1000 * np.exp(
+        -0.5 * ((energy - peak) / resolution) ** 2
+    )
+
+    st.metric("Peak Energy", f"{peak} keV")
+
+    fig = px.line(
+        x=energy,
+        y=spectrum,
+        title="Simulated Gamma-Ray Spectrum",
+        labels={"x": "Energy (keV)", "y": "Simulated Counts"}
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    st.info("Educational simulation using synthetic data.")
+
 st.divider()
 st.caption("RadGuard AI | Educational Research Project")
