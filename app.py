@@ -18,7 +18,7 @@ st.sidebar.header("Navigation")
 
 page = st.sidebar.radio(
     "Select Module",
-        ["Overview", "Radioactive Decay", "Radiation Statistics", "Radiation Spectroscopy"]
+        ["Overview", "Radioactive Decay", "Radiation Statistics", "Radiation Spectroscopy", "Machine Learning"]
 )
 
 if page == "Overview":
