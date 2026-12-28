@@ -33,7 +33,14 @@ if page == "Overview":
 
 elif page == "Radioactive Decay":
     st.header("Radioactive Decay Simulator")
-
+    st.subheader("Physical Model")
+    st.latex(r"A(t)=A_0\left(\frac{1}{2}\right)^{t/T_{1/2}}")
+    st.latex(r"\lambda=\frac{\ln(2)}{T_{1/2}}")
+    st.write("A0: Initial activity (Bq)")
+    st.write("t: Elapsed time (days)")
+    st.write("T: Half-life (days)")
+    st.write("Lambda: Decay constant (1/day)")
+    st.caption("Reference: Knoll, Radiation Detection and Measurement, 4th Edition.")
     A0 = st.number_input(
         "Initial Activity (Bq)", 1, 100000, 1000
     )
