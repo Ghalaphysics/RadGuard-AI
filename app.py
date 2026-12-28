@@ -3,7 +3,7 @@ import numpy as np
 import plotly.express as px
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, confusion_matrix
 st.set_page_config(
     page_title="RadGuard AI",
     page_icon="⚛️",
@@ -145,7 +145,22 @@ elif page == "Machine Learning":
     accuracy = accuracy_score(y_test, model.predict(X_test))
 
     st.metric("Model Accuracy", f"{accuracy * 100:.2f}%")
+    labels = ["Low", "Medium", "High"]
+    cm = confusion_matrix(
+        y_test, model.predict(X_test), labels=labels
+    )
 
+    fig_cm = px.imshow(
+        cm,
+        x=labels,
+        y=labels,
+        text_auto=True,
+        color_continuous_scale="Blues",
+        labels=dict(x="Predicted Class", y="Actual Class"),
+        title="Confusion Matrix"
+    )
+
+    st.plotly_chart(fig_cm, use_container_width=True)
     count = st.slider("Radiation Counts", 0, 150, 50)
 
     prediction = model.predict([[count]])[0]
