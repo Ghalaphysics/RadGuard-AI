@@ -71,7 +71,17 @@ elif page == "Radiation Statistics":
     st.header("Radiation Statistics Simulator")
 
     st.write("Statistical analysis of simulated radiation counts.")
+    st.subheader("Statistical Model")
+    st.latex(r"P(k)=\frac{\lambda^k e^{-\lambda}}{k!}")
+    st.latex(r"\mu=\lambda")
+    st.latex(r"\sigma^2=\lambda")
+    st.latex(r"\sigma=\sqrt{\lambda}")
 
+    st.write("k: Number of detected events")
+    st.write("Lambda: Expected number of counts")
+    st.write("Mean and variance are equal in a Poisson distribution.")
+
+    st.caption("Reference: Knoll, Radiation Detection and Measurement, 4th Edition.")
     lam = st.slider("Expected Counts", 1, 100, 25)
 
     n = st.slider("Number of Measurements", 100, 10000, 10000)
