@@ -130,7 +130,11 @@ elif page == "Radiation Spectroscopy":
     )
 
     st.metric("Peak Energy", f"{peak} keV")
+    fwhm = 2 * np.sqrt(2 * np.log(2)) * resolution
+    energy_resolution = (fwhm / peak) * 100
 
+    st.metric("FWHM", f"{fwhm:.2f} keV")
+    st.metric("Energy Resolution", f"{energy_resolution:.2f}%")
     fig = px.line(
         x=energy,
         y=spectrum,
