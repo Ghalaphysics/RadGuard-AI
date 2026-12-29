@@ -195,7 +195,18 @@ elif page == "Machine Learning":
     prediction = model.predict([[count]])[0]
 
     st.metric("Predicted Class", prediction)
+    st.subheader("Prediction Probabilities")
 
+    probabilities = model.predict_proba([[count]])[0]
+
+    fig_prob = px.bar(
+        x=model.classes_,
+        y=probabilities * 100,
+        title="Classification Probabilities",
+        labels={"x": "Radiation Class", "y": "Probability (%)"}
+    )
+
+    st.plotly_chart(fig_prob, use_container_width=True)
     st.info("Educational AI model trained on synthetic data. Not for radiation safety assessment.")
 
 st.divider()
