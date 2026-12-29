@@ -111,7 +111,15 @@ elif page == "Radiation Spectroscopy":
     st.header("Radiation Spectroscopy Simulator")
 
     st.write("Simulation of gamma-ray energy spectra.")
-
+    st.subheader("Physical Model")
+    st.latex(r"S(E)=A\exp\left(-\frac{(E-E_0)^2}{2\sigma^2}\right)")
+    st.latex(r"FWHM=2\sqrt{2\ln(2)}\sigma")
+    st.write("E: Gamma-ray energy (keV)")
+    st.write("E0: Peak energy (keV)")
+    st.write("A: Peak amplitude")
+    st.write("Sigma: Standard deviation (keV)")
+    st.write("FWHM: Full Width at Half Maximum")
+    st.caption("Reference: Knoll, Radiation Detection and Measurement, 4th Edition.")
     peak = st.slider("Peak Energy (keV)", 100, 1500, 662)
     resolution = st.slider("Peak Width (keV)", 5, 100, 25)
 
